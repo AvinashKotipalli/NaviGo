@@ -1,0 +1,396 @@
+/* =========================================
+1. BASIC SETUP
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: Arial, sans-serif;
+    color: #efe7dc;
+    background-color: #4d4037;
+    line-height: 1.6;
+}
+/* Keeps the sticky header from covering headings */
+section, footer { scroll-margin-top: 85px; }
+
+/* 2. TRANSPARENT HEADER (Floats directly on the hero image) */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 40px;
+    background-color: rgba(20, 16, 13, 0.72);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid rgba(232, 213, 181, 0.12);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo a {
+    display: inline-block;
+    background-color: transparent;
+    padding: 0;
+}
+
+.logo img {
+    height: 55px;
+    display: block;
+}
+
+nav a {
+    text-decoration: none;
+    color: #e8d5b5;
+    margin-left: 22px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    text-shadow: 0 2px 6px rgba(20, 12, 6, 0.9);
+    transition: color 0.3s, border-bottom-color 0.3s;
+}
+
+nav a:hover {
+    color: #f06449;
+    border-bottom-color: #f06449;
+}
+
+/* =========================================
+3. SHARED PARTS (headings, buttons, tags)
+   ========================================= */
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: #f7f1e8;
+}
+h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #f06449;
+    margin: 8px auto 0;
+}
+.price { color: #f06449; font-weight: bold; }
+.btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 20px;
+    background-color: #f06449;
+    color: #ffffff;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.btn:hover, .search-box button:hover { background-color: #d94e36; }
+.search-box input::placeholder,
+.custom-form input::placeholder { color: #b8a898; }
+.tag {
+    display: inline-block;
+    background-color: #1a3673;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+.badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+.bestseller { background-color: #f06449; }
+.popular { background-color: #1a3673; }
+.top-rated { background-color: #c9972c; }
+
+/* =========================================
+4. TOP BANNERS (home and package pages)
+   ========================================= */
+.hero, .pkg-hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 20px;
+}
+.hero {
+    position: relative;
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+                url('https://res.cloudinary.com/pqwx2in9/image/upload/v1797868585/finalhero.webp') center/cover no-repeat;
+}
+.pkg-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)),
+                url('https://res.cloudinary.com/pqwx2in9/image/upload/v1797877114/trpt.png') center/cover no-repeat;
+}
+.hero-text {
+    background: radial-gradient(rgba(20, 14, 10, 0.55), transparent 70%);
+    padding: 15px 35px;
+    border-radius: 12px;
+}
+.hero h1, .pkg-hero h1 {
+    font-size: 42px;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+.hero h1 {
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+    color: #f3e5cc;
+    text-shadow: 0 3px 10px rgba(20, 12, 6, 0.85);
+}
+.hero-tagline {
+    position: absolute;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e6c27a;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 4px;
+    white-space: nowrap;
+    text-shadow: 0 2px 8px rgba(20, 12, 6, 0.9);
+}
+.pkg-hero h1 { margin-bottom: 6px; }
+.pkg-hero p { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
+.pkg-hero .badge { position: static; margin-bottom: 10px; }
+
+/* =========================================
+5. HOME: SEARCH BOX AND FEATURES
+   ========================================= */
+.search-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    background-color: #1c1714;
+    border: 1px solid #4a3b31;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.search-box select, .search-box input, .search-box button {
+    padding: 10px;
+    border: 1px solid #3d3129;
+    border-radius: 5px;
+    font-size: 14px;
+    background-color: #14100d;
+    color: #f7f1e8;
+}
+.search-box button {
+    background-color: #f06449;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    padding: 10px 22px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.features-strip {
+    max-width: 1140px;
+    margin: 30px auto 0;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+.feature-box {
+    background-color: #1c1714;
+    border: 1px solid #2e251f;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+}
+.feature-box h3 { color: #f06449; font-size: 16px; margin-bottom: 4px; }
+.feature-box p { color: #d6c8b8; font-size: 13px; }
+
+/* =========================================
+6. HOME: PACKAGE CARDS
+   ========================================= */
+.section { max-width: 1140px; margin: 0 auto; padding: 50px 20px; }
+.light { background-color: #594b40; max-width: 100%; }
+.light .grid, .light .reviews-row { max-width: 1140px; margin: 0 auto; }
+.sub-heading {
+    text-align: center;
+    font-size: 22px;
+    margin: 40px 0 20px;
+    color: #efe7dc;
+}
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.card {
+    display: block;
+    position: relative;
+    background-color: #1c1714;
+    border: 1px solid #2e251f;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #d6c8b8;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.grid .card:hover {
+    transform: scale(1.12);
+    z-index: 10;
+    border-color: #f06449;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+}
+.card img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
+.card h3 { font-size: 17px; margin: 10px 0 4px; color: #ffffff; }
+.all-india-box {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    background-color: #1c1714;
+    border: 2px solid #f06449;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 40px;
+}
+.all-india-box img { width: 40%; height: 220px; object-fit: cover; border-radius: 8px; }
+.all-india-box h3 { color: #ffffff; margin-bottom: 6px; }
+.all-india-box .price { margin-top: 8px; }
+
+/* =========================================
+7. HOME: CUSTOM FORM AND REVIEWS
+   ========================================= */
+.custom-form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.custom-form input {
+    padding: 12px;
+    border: 1px solid #2e251f;
+    border-radius: 5px;
+    background-color: #1c1714;
+    color: #f7f1e8;
+}
+.reviews-row { display: flex; gap: 20px; }
+.review-card {
+    flex: 1;
+    background-color: #1c1714;
+    border: 1px solid #2e251f;
+    border-radius: 8px;
+    padding: 20px;
+    color: #e6d9ca;
+}
+.stars { color: #f0a523; font-size: 16px; margin-bottom: 6px; }
+.review-card h4 { color: #f06449; margin-top: 10px; }
+
+/* =========================================
+8. PACKAGE DETAILS PAGE
+   ========================================= */
+.pkg-layout {
+    max-width: 1140px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+.pkg-details { flex: 2; }
+.info-box {
+    background-color: #1c1714;
+    border: 1px solid #2e251f;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+.info-box h2 { text-align: left; font-size: 22px; margin-bottom: 14px; }
+.info-box h2::after { margin: 6px 0 0; }
+.info-box ul { padding-left: 20px; color: #d6c8b8; }
+.info-box li { margin-bottom: 8px; }
+.day-box {
+    border-left: 3px solid #f06449;
+    padding-left: 14px;
+    margin-bottom: 14px;
+}
+.day-box h4 { color: #ffffff; margin-bottom: 4px; }
+.day-box p { color: #d6c8b8; font-size: 14px; }
+.booking-box {
+    flex: 1;
+    background-color: #1c1714;
+    border: 2px solid #f06449;
+    border-radius: 10px;
+    padding: 24px;
+    position: sticky;
+    top: 95px;
+}
+.booking-price { font-size: 28px; color: #f06449; font-weight: bold; margin: 8px 0; }
+.booking-price span { font-size: 14px; color: #d6c8b8; font-weight: normal; }
+.booking-box ul { list-style: none; margin: 14px 0; color: #d6c8b8; font-size: 14px; }
+.booking-box li { padding: 6px 0; border-bottom: 1px solid #2e251f; }
+.booking-box .btn { width: 100%; text-align: center; }
+
+/* =========================================
+9. FOOTER
+   ========================================= */
+footer {
+    background-color: #14100d;
+    color: #e5d8c8;
+    padding: 40px 20px 20px;
+    border-top: 1px solid #3d3129;
+}
+.footer-grid {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+.footer-grid p { margin-top: 6px; color: #b8a898; font-size: 14px; }
+footer h3 { color: #f7f1e8; }
+footer a {
+    display: block;
+    color: #b8a898;
+    text-decoration: none;
+    margin-top: 6px;
+    transition: color 0.3s;
+}
+footer a:hover { color: #f06449; }
+.copy {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #3d3129;
+    font-size: 13px;
+    color: #b8a898;
+}
+
+/* =========================================
+10. SMALLER SCREENS
+   ========================================= */
+@media (max-width: 900px) {
+    .grid, .features-strip, .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 800px) {
+    .pkg-layout { flex-direction: column; }
+    .booking-box { width: 100%; position: static; }
+}
+@media (max-width: 600px) {
+    header { flex-direction: column; padding: 12px 20px; gap: 8px; }
+    nav a { margin: 0 8px; }
+    .grid, .features-strip, .footer-grid { grid-template-columns: 1fr; }
+    .all-india-box, .reviews-row { flex-direction: column; }
+    .all-india-box img { width: 100%; }
+}

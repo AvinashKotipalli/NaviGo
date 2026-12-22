@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tirupati Package - NaviGo</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS just for this package details page */
+        .pkg-hero {
+            height: 90vh; /* Same full-screen height as homepage hero */
+            background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)),
+                        url('https://res.cloudinary.com/pqwx2in9/image/upload/v1797877114/trpt.png') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        .pkg-hero h1 {
+            font-size: 42px;
+            margin-bottom: 6px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .pkg-hero p {
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+        }
+
+        .pkg-layout {
+            max-width: 1140px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .pkg-details {
+            flex: 2;
+        }
+
+        .info-box {
+            background-color: #1c1714;
+            border: 1px solid #2e251f;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h2 {
+            text-align: left;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        .info-box h2::after {
+            margin: 6px 0 0; /* Keep underline on the left */
+        }
+
+        .info-box ul {
+            padding-left: 20px;
+            color: #d6c8b8;
+        }
+
+        .info-box li {
+            margin-bottom: 8px;
+        }
+
+        .day-box {
+            border-left: 3px solid #f06449;
+            padding-left: 14px;
+            margin-bottom: 14px;
+        }
+
+        .day-box h4 {
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .day-box p {
+            color: #d6c8b8;
+            font-size: 14px;
+        }
+
+        /* Sticky right-side booking card */
+        .booking-box {
+            flex: 1;
+            background-color: #1c1714;
+            border: 2px solid #f06449;
+            border-radius: 10px;
+            padding: 24px;
+            position: sticky;
+            top: 95px;
+        }
+
+        .booking-price {
+            font-size: 28px;
+            color: #f06449;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .booking-box ul {
+            list-style: none;
+            margin: 14px 0;
+            color: #d6c8b8;
+            font-size: 14px;
+        }
+
+        .booking-box li {
+            padding: 6px 0;
+            border-bottom: 1px solid #2e251f;
+        }
+
+        .booking-box .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        @media (max-width: 800px) {
+            .pkg-layout {
+                flex-direction: column;
+            }
+            .booking-box {
+                width: 100%;
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SHARED HEADER -->
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="https://res.cloudinary.com/pqwx2in9/image/upload/v1797870564/logooooo.webp" alt="NaviGo Logo">
+            </a>
+        </div>
+        <nav>
+            <a href="index.html#india">Explore India</a>
+            <a href="index.html#international">International</a>
+            <a href="index.html#custom">Custom Package</a>
+            <a href="index.html#about">About Us</a>
+        </nav>
+    </header>
+
+    <!-- FULL-SCREEN TOP BANNER -->
+    <section class="pkg-hero">
+        <span class="badge bestseller" style="position: static; margin-bottom: 10px;">BESTSELLER</span>
+        <h1>Tirupati Darshan Package</h1>
+        <p>2 Days / 1 Night &bull; Andhra Pradesh, India</p>
+    </section>
+
+    <!-- MAIN TWO-COLUMN LAYOUT -->
+    <main class="pkg-layout">
+
+        <!-- LEFT: SIMPLE DETAILS -->
+        <div class="pkg-details">
+
+            <div class="info-box">
+                <h2>Why Tirupati Is Famous</h2>
+                <ul>
+                    <li>It is home to the famous Sri Venkateswara Swamy Temple on the Tirumala hills.</li>
+                    <li>People from all over India and the world visit this temple every day.</li>
+                    <li>It is well known for its beautiful old temple buildings, green hills, and tasty Tirupati Laddu sweet.</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h2>Top Places to Visit</h2>
+                <ul>
+                    <li><strong>Tirumala Temple:</strong> The main temple on top of the hill for darshan.</li>
+                    <li><strong>Padmavathi Temple:</strong> A very famous goddess temple located down in Tiruchanur.</li>
+                    <li><strong>Kapila Theertham:</strong> A peaceful Shiva temple with a natural waterfall next to it.</li>
+                    <li><strong>Silathoranam:</strong> A rare natural rock bridge inside the Tirumala forest area.</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h2>Culture & Local Food</h2>
+                <ul>
+                    <li>The town has a calm, peaceful vibe with temple prayers, music, and traditional dress everywhere.</li>
+                    <li>You can enjoy simple South Indian vegetarian meals on banana leaves, hot filter coffee, and temple foods like pulihora and laddu.</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h2>Day-by-Day Plan</h2>
+                <div class="day-box">
+                    <h4>Day 1: Arrival & Local Temples</h4>
+                    <p>Reach Tirupati by bus or train, check in to your hotel, and rest. Later, visit Padmavathi Temple and Kapila Theertham. Spend the evening relaxing.</p>
+                </div>
+                <div class="day-box">
+                    <h4>Day 2: Tirumala Darshan & Return</h4>
+                    <p>Go up the hill early in the morning for Tirumala darshan. Collect your laddu prasadam, see Silathoranam, and head back home in the evening.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: STICKY BOOKING BOX -->
+        <aside class="booking-box">
+            <span class="tag">2 DAYS / 1 NIGHT</span>
+            <p class="booking-price">₹4,999 <span style="font-size: 14px; color: #d6c8b8; font-weight: normal;">/ person</span></p>
+            <ul>
+                <li><strong>Travel:</strong> AC Bus / Train Included</li>
+                <li><strong>Stay:</strong> 1 Night Clean 3-Star Hotel</li>
+                <li><strong>Food:</strong> Breakfast Included</li>
+                <li><strong>Help:</strong> Local Guide for Darshan</li>
+            </ul>
+            <a href="index.html#custom" class="btn">Book Now</a>
+        </aside>
+
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3>About NaviGo</h3>
+                <p style="margin-top: 6px; color: #b8a898; font-size: 14px;">Your trusted partner for domestic and international holiday packages, plus bus and train bookings across India.</p>
+            </div>
+            <div>
+                <h3>Sections</h3>
+                <a href="index.html#india">Explore India</a>
+                <a href="index.html#international">International</a>
+                <a href="index.html#custom">Custom Package</a>
+            </div>
+            <div>
+                <h3>Support</h3>
+                <a href="#">Help Center</a>
+                <a href="#">Cancellation Policy</a>
+                <a href="#">Safety Info</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p style="margin-top: 6px; color: #b8a898; font-size: 14px;">Hyderabad, India</p>
+                <a href="mailto:info@navigo.com">info@navigo.com</a>
+                <p style="margin-top: 6px; color: #b8a898; font-size: 14px;">+91 98765 43210</p>
+            </div>
+        </div>
+        <p class="copy">&copy; 2026 NaviGo Travels. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
