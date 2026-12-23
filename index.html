@@ -15,25 +15,31 @@
                 <img src="https://res.cloudinary.com/pqwx2in9/image/upload/v1797870564/logooooo.webp" alt="NaviGo Logo">
             </a>
         </div>
-        <nav>
-            <a href="#india">Explore India</a>
-            <a href="#international">International</a>
-            <a href="#custom">Custom Package</a>
-            <a href="#about">About Us</a>
-        </nav>
+        <div class="header-actions">
+            <nav>
+                <a href="#india">Explore India</a>
+                <a href="#international">International</a>
+                <a href="#custom">Custom</a>
+                <a href="#about">About Us</a>
+            </nav>
+            <details class="profile-menu">
+                <summary class="profile-avatar">A</summary>
+                <div class="profile-dropdown">
+                    <span class="profile-name">Avinash</span>
+                    <button class="profile-logout" type="button">Logout</button>
+                </div>
+            </details>
+        </div>
     </header>
 
     <!-- HERO SECTION -->
     <section class="hero">
         <div class="hero-text">
-            <h1>Start your Journey with <span style="color: #4f7bd9;">Navi</span><span style="color: #f06449;">Go</span></h1>
+            <h1>Start your Journey with <span class="brand-blue">Navi</span><span class="brand-red">Go</span></h1>
         </div>
 
         <form class="search-box">
-            <select name="transport">
-                <option value="bus">Bus</option>
-                <option value="train">Train</option>
-            </select>
+            <span class="transport-option">Bus</span>
             <input type="text" placeholder="Boarding (From)">
             <input type="text" placeholder="Destination (To)">
             <input type="date">
@@ -43,7 +49,7 @@
         <p class="hero-tagline">&mdash; EXPLORE &bull; EXPERIENCE &bull; ENJOY &mdash;</p>
     </section>
 
-    <!-- WHY CHOOSE US STRIP -->
+    <!-- WHY CHOOSE US -->
     <section class="features-strip">
         <div class="feature-box">
             <h3>Best Price Guarantee</h3>
@@ -63,10 +69,9 @@
         </div>
     </section>
 
-    <!-- EXPLORE INDIA PACKAGES (16 Cards = 4 Full Rows) -->
+    <!-- EXPLORE INDIA PACKAGES -->
     <section id="india" class="section">
         <h2>Explore India Packages</h2>
-
         <div class="grid">
             <a href="packages.html" target="_blank" class="card">
                 <span class="badge bestseller">BESTSELLER</span>
@@ -170,7 +175,7 @@
             </a>
         </div>
 
-        <!-- SHORT TRIP PACKAGES (4 Cards = 1 Full Row) -->
+        <!-- SHORT TRIPS -->
         <h3 class="sub-heading">Short Trip Packages (1–2 Days)</h3>
         <div class="grid">
             <a href="srisailam.html" class="card">
@@ -207,13 +212,13 @@
                 <span class="tag">GRAND PACKAGE</span>
                 <h3>All-India Heritage & Culture Tour</h3>
                 <p>Explore Delhi, Agra, Jaipur, Varanasi, Goa, Kerala, Hyderabad, and Tirupati in one seamless guided journey covering flights, trains, and luxury stays.</p>
-                <p class="price" style="margin-top: 8px;">15 Days / 14 Nights &bull; From ₹59,999</p>
+                <p class="price">15 Days / 14 Nights &bull; From ₹59,999</p>
                 <a href="#custom" class="btn">Enquire Now</a>
             </div>
         </div>
     </section>
 
-    <!-- INTERNATIONAL PACKAGES (12 Cards = 3 Full Rows) -->
+    <!-- INTERNATIONAL PACKAGES -->
     <section id="international" class="section light">
         <h2>International Packages</h2>
         <div class="grid">
@@ -295,16 +300,10 @@
         </div>
     </section>
 
-    <!-- CUSTOM PACKAGE FORM -->
-    <section id="custom" class="section">
-        <h2>Build a Custom Package</h2>
-        <form class="custom-form">
-            <input type="text" placeholder="Your Full Name" required>
-            <input type="email" placeholder="Your Email Address" required>
-            <input type="text" placeholder="Preferred Destinations (e.g. Goa, Kerala)" required>
-            <input type="number" placeholder="Number of Travelers" required>
-            <button type="submit" class="btn">Request Quote</button>
-        </form>
+    <!-- CUSTOM TRIP CTA -->
+    <section id="custom" class="section custom-cta">
+        <h2>Wanna custom your own trip?</h2>
+        <a href="#contact" class="btn">Contact Us</a>
     </section>
 
     <!-- REVIEWS -->
@@ -330,11 +329,11 @@
     </section>
 
     <!-- FOOTER -->
-    <footer>
+    <footer id="contact">
         <div class="footer-grid">
             <div>
                 <h3>About NaviGo</h3>
-                <p style="margin-top: 6px; color: #b8a898; font-size: 14px;">Your trusted partner for domestic and international holiday packages, plus bus and train bookings across India.</p>
+                <p>Your trusted partner for domestic and international holiday packages, plus bus and train bookings across India.</p>
             </div>
             <div>
                 <h3>Sections</h3>
@@ -350,9 +349,9 @@
             </div>
             <div>
                 <h3>Contact</h3>
-                <p style="margin-top: 6px; color: #b8a898; font-size: 14px;">Hyderabad, India</p>
+                <p>Hyderabad, India</p>
                 <a href="mailto:info@navigo.com">info@navigo.com</a>
-                <p style="margin-top: 6px; color: #b8a898; font-size: 14px;">+91 98765 43210</p>
+                <p>+91 98765 43210</p>
             </div>
         </div>
         <p class="copy">&copy; 2026 NaviGo Travels. All rights reserved.</p>

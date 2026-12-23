@@ -1,6 +1,4 @@
-/* =========================================
-1. BASIC SETUP
-   ========================================= */
+/* 1. BASIC SETUP */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -9,10 +7,9 @@ body {
     background-color: #4d4037;
     line-height: 1.6;
 }
-/* Keeps the sticky header from covering headings */
 section, footer { scroll-margin-top: 85px; }
 
-/* 2. TRANSPARENT HEADER (Floats directly on the hero image) */
+/* 2. HEADER & PROFILE MENU */
 header {
     display: flex;
     justify-content: space-between;
@@ -27,18 +24,8 @@ header {
     width: 100%;
     z-index: 1000;
 }
-
-.logo a {
-    display: inline-block;
-    background-color: transparent;
-    padding: 0;
-}
-
-.logo img {
-    height: 55px;
-    display: block;
-}
-
+.logo img { height: 55px; display: block; }
+.header-actions { display: flex; align-items: center; gap: 20px; }
 nav a {
     text-decoration: none;
     color: #e8d5b5;
@@ -52,21 +39,54 @@ nav a {
     text-shadow: 0 2px 6px rgba(20, 12, 6, 0.9);
     transition: color 0.3s, border-bottom-color 0.3s;
 }
+nav a:hover { color: #f06449; border-bottom-color: #f06449; }
 
-nav a:hover {
-    color: #f06449;
-    border-bottom-color: #f06449;
+.profile-menu { position: relative; }
+.profile-avatar {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e8d5b5;
+    border-radius: 50%;
+    background-color: #1c1714;
+    color: #e8d5b5;
+    font-weight: bold;
 }
+.profile-avatar::-webkit-details-marker { display: none; }
+.profile-menu[open] .profile-avatar,
+.profile-avatar:hover { border-color: #f06449; color: #f06449; }
+.profile-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    display: flex;
+    min-width: 150px;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #3d3129;
+    border-radius: 8px;
+    background-color: #1c1714;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+.profile-name { color: #e8d5b5; font-weight: bold; }
+.profile-logout {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 5px;
+    background-color: #f06449;
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: bold;
+}
+.profile-logout:hover { background-color: #d94e36; }
 
-/* =========================================
-3. SHARED PARTS (headings, buttons, tags)
-   ========================================= */
-h2 {
-    text-align: center;
-    margin-bottom: 30px;
-    font-size: 28px;
-    color: #f7f1e8;
-}
+/* 3. SHARED ELEMENTS */
+h2 { text-align: center; margin-bottom: 30px; font-size: 28px; color: #f7f1e8; }
 h2::after {
     content: "";
     display: block;
@@ -75,6 +95,8 @@ h2::after {
     background-color: #f06449;
     margin: 8px auto 0;
 }
+.brand-blue { color: #4f7bd9; }
+.brand-red { color: #f06449; }
 .price { color: #f06449; font-weight: bold; }
 .btn {
     display: inline-block;
@@ -90,8 +112,6 @@ h2::after {
     transition: background-color 0.3s;
 }
 .btn:hover, .search-box button:hover { background-color: #d94e36; }
-.search-box input::placeholder,
-.custom-form input::placeholder { color: #b8a898; }
 .tag {
     display: inline-block;
     background-color: #1a3673;
@@ -117,9 +137,7 @@ h2::after {
 .popular { background-color: #1a3673; }
 .top-rated { background-color: #c9972c; }
 
-/* =========================================
-4. TOP BANNERS (home and package pages)
-   ========================================= */
+/* 4. HERO & PACKAGE BANNER */
 .hero, .pkg-hero {
     height: 100vh;
     display: flex;
@@ -144,11 +162,7 @@ h2::after {
     padding: 15px 35px;
     border-radius: 12px;
 }
-.hero h1, .pkg-hero h1 {
-    font-size: 42px;
-    margin-bottom: 8px;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
-}
+.hero h1, .pkg-hero h1 { font-size: 42px; margin-bottom: 8px; }
 .hero h1 {
     font-family: Georgia, serif;
     letter-spacing: 1px;
@@ -167,13 +181,11 @@ h2::after {
     white-space: nowrap;
     text-shadow: 0 2px 8px rgba(20, 12, 6, 0.9);
 }
-.pkg-hero h1 { margin-bottom: 6px; }
+.pkg-hero h1 { text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7); }
 .pkg-hero p { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
 .pkg-hero .badge { position: static; margin-bottom: 10px; }
 
-/* =========================================
-5. HOME: SEARCH BOX AND FEATURES
-   ========================================= */
+/* 5. SEARCH BOX & FEATURES */
 .search-box {
     display: flex;
     flex-wrap: wrap;
@@ -186,7 +198,7 @@ h2::after {
     margin-top: 20px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
-.search-box select, .search-box input, .search-box button {
+.search-box input, .search-box button, .transport-option {
     padding: 10px;
     border: 1px solid #3d3129;
     border-radius: 5px;
@@ -194,6 +206,8 @@ h2::after {
     background-color: #14100d;
     color: #f7f1e8;
 }
+.search-box input::placeholder { color: #b8a898; }
+.transport-option { display: flex; align-items: center; justify-content: center; min-width: 65px; }
 .search-box button {
     background-color: #f06449;
     color: #ffffff;
@@ -221,18 +235,11 @@ h2::after {
 .feature-box h3 { color: #f06449; font-size: 16px; margin-bottom: 4px; }
 .feature-box p { color: #d6c8b8; font-size: 13px; }
 
-/* =========================================
-6. HOME: PACKAGE CARDS
-   ========================================= */
+/* 6. PACKAGE CARDS */
 .section { max-width: 1140px; margin: 0 auto; padding: 50px 20px; }
 .light { background-color: #594b40; max-width: 100%; }
 .light .grid, .light .reviews-row { max-width: 1140px; margin: 0 auto; }
-.sub-heading {
-    text-align: center;
-    font-size: 22px;
-    margin: 40px 0 20px;
-    color: #efe7dc;
-}
+.sub-heading { text-align: center; font-size: 22px; margin: 40px 0 20px; color: #efe7dc; }
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .card {
     display: block;
@@ -246,7 +253,7 @@ h2::after {
     color: #d6c8b8;
     transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
-.grid .card:hover {
+.card:hover {
     transform: scale(1.12);
     z-index: 10;
     border-color: #f06449;
@@ -268,23 +275,8 @@ h2::after {
 .all-india-box h3 { color: #ffffff; margin-bottom: 6px; }
 .all-india-box .price { margin-top: 8px; }
 
-/* =========================================
-7. HOME: CUSTOM FORM AND REVIEWS
-   ========================================= */
-.custom-form {
-    max-width: 500px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-.custom-form input {
-    padding: 12px;
-    border: 1px solid #2e251f;
-    border-radius: 5px;
-    background-color: #1c1714;
-    color: #f7f1e8;
-}
+/* 7. CUSTOM CTA & REVIEWS */
+.custom-cta { text-align: center; }
 .reviews-row { display: flex; gap: 20px; }
 .review-card {
     flex: 1;
@@ -297,9 +289,7 @@ h2::after {
 .stars { color: #f0a523; font-size: 16px; margin-bottom: 6px; }
 .review-card h4 { color: #f06449; margin-top: 10px; }
 
-/* =========================================
-8. PACKAGE DETAILS PAGE
-   ========================================= */
+/* 8. PACKAGE DETAILS PAGE */
 .pkg-layout {
     max-width: 1140px;
     margin: 40px auto;
@@ -320,11 +310,7 @@ h2::after {
 .info-box h2::after { margin: 6px 0 0; }
 .info-box ul { padding-left: 20px; color: #d6c8b8; }
 .info-box li { margin-bottom: 8px; }
-.day-box {
-    border-left: 3px solid #f06449;
-    padding-left: 14px;
-    margin-bottom: 14px;
-}
+.day-box { border-left: 3px solid #f06449; padding-left: 14px; margin-bottom: 14px; }
 .day-box h4 { color: #ffffff; margin-bottom: 4px; }
 .day-box p { color: #d6c8b8; font-size: 14px; }
 .booking-box {
@@ -342,9 +328,7 @@ h2::after {
 .booking-box li { padding: 6px 0; border-bottom: 1px solid #2e251f; }
 .booking-box .btn { width: 100%; text-align: center; }
 
-/* =========================================
-9. FOOTER
-   ========================================= */
+/* 9. FOOTER */
 footer {
     background-color: #14100d;
     color: #e5d8c8;
@@ -360,13 +344,7 @@ footer {
 }
 .footer-grid p { margin-top: 6px; color: #b8a898; font-size: 14px; }
 footer h3 { color: #f7f1e8; }
-footer a {
-    display: block;
-    color: #b8a898;
-    text-decoration: none;
-    margin-top: 6px;
-    transition: color 0.3s;
-}
+footer a { display: block; color: #b8a898; text-decoration: none; margin-top: 6px; transition: color 0.3s; }
 footer a:hover { color: #f06449; }
 .copy {
     text-align: center;
@@ -377,9 +355,7 @@ footer a:hover { color: #f06449; }
     color: #b8a898;
 }
 
-/* =========================================
-10. SMALLER SCREENS
-   ========================================= */
+/* 10. RESPONSIVE */
 @media (max-width: 900px) {
     .grid, .features-strip, .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -389,6 +365,8 @@ footer a:hover { color: #f06449; }
 }
 @media (max-width: 600px) {
     header { flex-direction: column; padding: 12px 20px; gap: 8px; }
+    .header-actions { gap: 12px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; }
     nav a { margin: 0 8px; }
     .grid, .features-strip, .footer-grid { grid-template-columns: 1fr; }
     .all-india-box, .reviews-row { flex-direction: column; }
