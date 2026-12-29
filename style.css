@@ -118,15 +118,14 @@ h2::after {
                 url('https://res.cloudinary.com/pqwx2in9/image/upload/v1797868585/finalhero.webp') center/cover no-repeat;
 }
 .pkg-hero {
-    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)),
-                url('https://res.cloudinary.com/pqwx2in9/image/upload/v1797877114/trpt.png') center/cover no-repeat;
+    background: url('https://res.cloudinary.com/pqwx2in9/image/upload/v1797877114/trpt.png') center/cover no-repeat;
 }
 .hero-text {
     background: radial-gradient(rgba(20, 14, 10, 0.55), transparent 70%);
     padding: 15px 35px;
     border-radius: 12px;
 }
-.hero h1, .pkg-hero h1 { font-size: 42px; margin-bottom: 8px; }
+.hero h1 { font-size: 42px; margin-bottom: 8px; }
 .hero h1 {
     font-family: Georgia, serif;
     letter-spacing: 1px;
@@ -145,10 +144,6 @@ h2::after {
     white-space: nowrap;
     text-shadow: 0 2px 8px rgba(20, 12, 6, 0.9);
 }
-.pkg-hero h1 { text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7); }
-.pkg-hero p { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
-.pkg-hero .badge { position: static; margin-bottom: 10px; }
-
 /* 5. SEARCH BOX & FEATURES */
 .search-box {
     display: flex;
@@ -181,24 +176,6 @@ h2::after {
     font-weight: bold;
     transition: background-color 0.3s;
 }
-.features-strip {
-    max-width: 1140px;
-    margin: 30px auto 0;
-    padding: 0 20px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-}
-.feature-box {
-    background-color: #1c1714;
-    border: 1px solid #2e251f;
-    border-radius: 8px;
-    padding: 15px;
-    text-align: center;
-}
-.feature-box h3 { color: #f06449; font-size: 16px; margin-bottom: 4px; }
-.feature-box p { color: #d6c8b8; font-size: 13px; }
-
 /* 6. PACKAGE CARDS */
 .section { max-width: 1140px; margin: 0 auto; padding: 50px 20px; }
 .light { background-color: #594b40; max-width: 100%; }
@@ -299,6 +276,11 @@ footer {
     padding: 40px 20px 20px;
     border-top: 1px solid #3d3129;
 }
+.mini-footer {
+    padding: 12px 20px;
+    text-align: center;
+}
+.mini-footer p { margin: 0; color: #b8a898; font-size: 13px; }
 .footer-grid {
     max-width: 1140px;
     margin: 0 auto;
@@ -321,7 +303,7 @@ footer a:hover { color: #f06449; }
 
 /* 10. RESPONSIVE */
 @media (max-width: 900px) {
-    .grid, .features-strip, .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid, .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 800px) {
     .pkg-layout { flex-direction: column; }
@@ -332,7 +314,7 @@ footer a:hover { color: #f06449; }
     .header-actions { gap: 12px; }
     nav { display: flex; flex-wrap: wrap; justify-content: center; }
     nav a { margin: 0 8px; }
-    .grid, .features-strip, .footer-grid { grid-template-columns: 1fr; }
+    .grid, .footer-grid { grid-template-columns: 1fr; }
     .all-india-box, .reviews-row { flex-direction: column; }
     .all-india-box img { width: 100%; }
 }
